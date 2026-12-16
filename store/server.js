@@ -73,7 +73,7 @@ app.get("/", (req, res) => {
     body: `
       <section class="hero">
         <p class="eyebrow">Factori Supply</p>
-        <h1>Tools and parts for small workshops.</h1>
+        <h1>Tools and parts, ready for the weekend project.</h1>
         <p>Calipers, mallets, oil, and the small things that keep a bench useful.</p>
         <a class="button" href="/search">Browse the catalog</a>
       </section>
