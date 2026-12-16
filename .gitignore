@@ -1,0 +1,8 @@
+.cursor/
+node_modules/
+store/data/
+reviews/*.json
+reviews/*.log
+reviews/*.status.json
+dashboard/dist/
+.DS_Store
