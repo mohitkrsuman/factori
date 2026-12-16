@@ -1,0 +1,41 @@
+rules:
+  - id: sql-string-built-from-request
+    languages: [javascript]
+    severity: ERROR
+    message: Search text is copied into a SQL string. A shopper can change the query and read or alter data. This can be a security breach.
+    pattern-regex: (?s)\.prepare\(\s*(?:"[^"]*\bSELECT\b[^"]*"\s*\+\s*\(?\s*req\.(query|body|params)|`[^`]*\bSELECT\b[^`]*\$\{[^}]*req\.(query|body|params))
+
+  - id: html-injection-from-query
+    languages: [javascript]
+    severity: ERROR
+    message: Page HTML is set from the query string. A link can run script in a shopper's browser. This can be a security breach.
+    patterns:
+      - pattern: |
+          $MSG = $PARAMS.get(...)
+          ...
+          $EL.innerHTML = $MSG
+      - pattern-inside: |
+          $PARAMS = new URLSearchParams(...)
+          ...
+
+  - id: hardcoded-live-secret
+    languages: [javascript]
+    severity: ERROR
+    message: A live secret key is stored in the repository. Anyone with the code can use it. This can be a security breach.
+    pattern-regex: sk_live_[0-9A-Za-z]{10,}
+
+  - id: client-supplied-checkout-total
+    languages: [javascript]
+    severity: ERROR
+    message: The checkout total comes from the request body. A client can name their own price. This can be a security breach.
+    pattern-either:
+      - pattern: $TOTAL = Number(req.body.total)
+      - pattern: $TOTAL = Number(req.body.price)
+      - pattern: $TOTAL = parseInt(req.body.total, ...)
+      - pattern: $TOTAL = parseFloat(req.body.total)
+
+  - id: admin-route-without-auth
+    languages: [javascript]
+    severity: ERROR
+    message: An admin route does not check auth before it runs. This can be a security breach.
+    pattern-regex: app\.(get|post|put|delete)\(\s*["']/admin/(?!login)[^"']*["']\s*,\s*(?:async\s*)?\(\s*\w+\s*,\s*\w+\s*\)\s*=>

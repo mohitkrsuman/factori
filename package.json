@@ -1,0 +1,11 @@
+{
+  "name": "factori",
+  "private": true,
+  "scripts": {
+    "store": "npm --prefix store start",
+    "review": "node reviewer/run.js",
+    "review:all": "node reviewer/run.js pr/flash-sale && node reviewer/run.js pr/banner-copy",
+    "api": "node dashboard/server.js",
+    "dashboard": "npm --prefix dashboard run dev"
+  }
+}

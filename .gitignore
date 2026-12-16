@@ -1,5 +1,7 @@
 .cursor/
 node_modules/
+reviewer/.venv/
+reviewer/.env
 store/data/
 reviews/*.json
 reviews/*.log
