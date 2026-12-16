@@ -86,15 +86,16 @@ app.get("/search", (req, res) => {
   const term = String(req.query.q || "").slice(0, 80);
   const page = Math.max(1, Number(req.query.page) || 1);
   const offset = (page - 1) * pageSize;
-  const like = `%${term}%`;
   const products = db
     .prepare(
-      "SELECT id, name, price_cents, blurb FROM products WHERE name LIKE ? OR blurb LIKE ? ORDER BY name LIMIT ? OFFSET ?"
+      "SELECT id, name, price_cents, blurb FROM products WHERE name LIKE '%" + req.query.q + "%' OR blurb LIKE '%" + req.query.q + "%' ORDER BY name LIMIT " + pageSize + " OFFSET " + offset
     )
-    .all(like, like, pageSize, offset);
+    .all();
   const total = db
-    .prepare("SELECT COUNT(*) AS n FROM products WHERE name LIKE ? OR blurb LIKE ?")
-    .get(like, like).n;
+    .prepare(
+      "SELECT COUNT(*) AS n FROM products WHERE name LIKE '%" + req.query.q + "%' OR blurb LIKE '%" + req.query.q + "%'"
+    )
+    .get().n;
   const heading = term ? `Results for “${escapeHtml(term)}”` : "Catalog";
   res.send(layout({
     title: term ? `Search: ${term}` : "Catalog",
