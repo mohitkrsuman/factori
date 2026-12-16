@@ -43,6 +43,10 @@ main { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
 
 .hero h1 { font-size: 2.4rem; line-height: 1.15; margin-bottom: 0.5rem; }
 
+.hero-img { width: 100%; height: auto; display: block; border-radius: 12px; margin-bottom: 1rem; }
+
+#sale-banner:empty { display: none; }
+
 .eyebrow {
   letter-spacing: 0.08em;
   text-transform: uppercase;

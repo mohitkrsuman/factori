@@ -19,6 +19,8 @@ function openDb() {
   const file = process.env.SHOP_DB || path.join(__dirname, "data", "shop.sqlite");
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const db = new DatabaseSync(file);
+  db.exec("PRAGMA journal_mode = WAL");
+  db.exec("PRAGMA busy_timeout = 2000");
   db.exec(`
     CREATE TABLE IF NOT EXISTS products (
       id INTEGER PRIMARY KEY,
