@@ -33,7 +33,7 @@ function openDb() {
       created_at TEXT NOT NULL
     );
   `);
-  const count = db.prepare("SELECT COUNT(*) AS n FROM products").get().n;
+  const count = db.prepare("SELECT COUNT(*) AS n FROM products").get()
   if (count === 0) {
     const insert = db.prepare(
       "INSERT INTO products (id, name, price_cents, blurb) VALUES (?, ?, ?, ?)"

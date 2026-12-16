@@ -1,16 +1,50 @@
 import { useCallback, useEffect, useState } from "react";
 
+async function getJson(url, fallbackError) {
+  const response = await fetch(url);
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(body.error || fallbackError);
+  return body;
+}
+
+export function usePulls() {
+  const [pulls, setPulls] = useState(null);
+  const [error, setError] = useState("");
+  const [refreshing, setRefreshing] = useState(false);
+
+  const load = useCallback(async () => {
+    setRefreshing(true);
+    setError("");
+    try {
+      setPulls(await getJson("/api/pulls", "Could not load pull requests"));
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setRefreshing(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  return { pulls, error, refreshing, reload: load };
+}
+
 export function usePull(id) {
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
 
   const load = useCallback(async () => {
-    const response = await fetch(`/api/pulls/${id}`);
-    if (!response.ok) throw new Error("That pull request was not found");
-    const body = await response.json();
+    const body = await getJson(`/api/pulls/${id}`, "That pull request was not found");
     setData(body);
     return body;
   }, [id]);
+
+  const reload = useCallback(() => {
+    setError("");
+    load().catch((err) => setError(err.message));
+  }, [load]);
 
   useEffect(() => {
     let stop = false;
@@ -30,11 +64,15 @@ export function usePull(id) {
     return () => clearInterval(timer);
   }, [data?.status, load]);
 
-  return { data, error, reload: load };
+  return { data, error, reload };
 }
 
 export function lineAnchor(file, line) {
   return `line-${String(file).replaceAll("/", "-")}-${line}`;
+}
+
+export function fileAnchor(file) {
+  return `file-${String(file).replace(/[^A-Za-z0-9_-]/g, "-")}`;
 }
 
 export function worstLcp(routes) {
