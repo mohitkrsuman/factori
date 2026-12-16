@@ -71,7 +71,7 @@ function presentPull(pull, review) {
     number: pull.number,
     branch: pull.head.ref,
     base: pull.base.ref,
-    title: review?.title || pull.title,
+    title: pull.title,
     htmlUrl: pull.html_url,
     generatedAt: review?.generatedAt || null,
     reviewed: Boolean(review),

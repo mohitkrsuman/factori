@@ -7,4 +7,5 @@ reviews/*.json
 reviews/*.log
 reviews/*.status.json
 dashboard/dist/
+dashboard/.vite/
 .DS_Store
